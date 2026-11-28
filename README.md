@@ -1,0 +1,36 @@
+# yuedu-shuyuan
+
+个人自用的「阅读 3.0 / Legado」书源合集仓库。由本机自动化管线定期重新聚合 GitHub 公开书源仓库、验证格式、按 `bookSourceUrl` 去重后生成。
+
+> ⚠️ 仅供个人本地学习研究使用。本项目不存储任何书籍内容,仅收录指向第三方网站的解析规则;规则全部来源于公开社区仓库,如有侵权请联系删除。
+
+## 文件说明
+
+| 文件 | 内容 | 条数 |
+|---|---|---|
+| `shuyuan.json` | 文字书源合集(去重) | 16,411 |
+| `jingxuan-top600.json` | 精选书源(评分筛选,日常搜索用) | 600 |
+| `manhua.json` | 漫画源(去重+分类修正) | 895 |
+| `tingshu.json` | 听书源 | 666 |
+| `tts.json` | HTTP TTS 朗读源 | 547 |
+| `dingyue.json` | RSS 订阅源 | 2,835 |
+| `REPORT.md` | 聚合去重统计报告 | — |
+
+## 导入方法(阅读 App)
+
+书源管理 → 右上角菜单 → 网络导入,粘贴对应链接:
+
+```
+https://cdn.jsdelivr.net/gh/2179801681-byte/yuedu-shuyuan@main/jingxuan-top600.json
+```
+
+替换文件名即可导入其他合集。订阅页同样可以添加以上链接实现一键刷新。
+
+## 更新机制
+
+- 本机定时任务每周重新聚合 43 个上游公开仓库并去重,推送到本仓库
+- jsDelivr 对 `@main` 分支链接有约 12 小时缓存,推送后最多半天生效;着急可到 jsdelivr.com 对该 URL 手动 purge
+
+## 主要来源致谢
+
+[tickmao/Novel](https://github.com/tickmao/Novel) · [ZGQ-inc/source](https://github.com/ZGQ-inc/source) · [shidahuilang/shuyuan-bak](https://github.com/shidahuilang/shuyuan-bak) · [Luoyacheng/yuedu](https://github.com/Luoyacheng/yuedu) · [jiwangyihao/source-j-legado](https://github.com/jiwangyihao/source-j-legado) · [liufuyou/read](https://github.com/liufuyou/read) · [XIU2/Yuedu](https://github.com/XIU2/Yuedu) · [aoaostar/legado](https://github.com/aoaostar/legado) · [scaryburial/legado-book-sources](https://github.com/scaryburial/legado-book-sources) 等 43 个仓库,完整清单见 REPORT.md
