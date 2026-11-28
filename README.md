@@ -4,32 +4,25 @@
 
 > ⚠️ 仅供个人本地学习研究使用。本项目不存储任何书籍内容,仅收录指向第三方网站的解析规则;规则全部来源于公开社区仓库,如有侵权请联系删除。
 
-## 文件说明
+## 文件与导入直链
 
-| 文件 | 内容 | 条数 |
-|---|---|---|
-| `shuyuan.json` | 文字书源合集(去重) | 16,411 |
-| `jingxuan-top600.json` | 精选书源(评分筛选,日常搜索用) | 600 |
-| `manhua.json` | 漫画源(去重+分类修正) | 895 |
-| `tingshu.json` | 听书源 | 666 |
-| `tts.json` | HTTP TTS 朗读源 | 547 |
-| `dingyue.json` | RSS 订阅源 | 2,835 |
-| `REPORT.md` | 聚合去重统计报告 | — |
+在阅读 App「书源管理 → 网络导入」粘贴对应链接(订阅页同样适用,一键刷新):
 
-## 导入方法(阅读 App)
+| 文件 | 内容 | 条数 | 导入直链 |
+|---|---|---|---|
+| `jingxuan-top600.json` | **精选书源(日常搜索用)** | 600 | https://cdn.jsdelivr.net/gh/Co1dN1ght/yuedu-shuyuan@main/jingxuan-top600.json |
+| `manhua.json` | 漫画源 | 895 | https://cdn.jsdelivr.net/gh/Co1dN1ght/yuedu-shuyuan@main/manhua.json |
+| `tingshu.json` | 听书源 | 666 | https://cdn.jsdelivr.net/gh/Co1dN1ght/yuedu-shuyuan@main/tingshu.json |
+| `tts.json` | HTTP TTS 朗读源 | 547 | https://cdn.jsdelivr.net/gh/Co1dN1ght/yuedu-shuyuan@main/tts.json |
+| `dingyue.json` | RSS 订阅源 | 2,835 | https://cdn.jsdelivr.net/gh/Co1dN1ght/yuedu-shuyuan@main/dingyue.json |
+| `shuyuan.json` | 文字书源全量(74MB,走 Release) | 16,411 | https://github.com/Co1dN1ght/yuedu-shuyuan/releases/latest/download/shuyuan.json |
 
-书源管理 → 右上角菜单 → 网络导入,粘贴对应链接:
-
-```
-https://cdn.jsdelivr.net/gh/2179801681-byte/yuedu-shuyuan@main/jingxuan-top600.json
-```
-
-替换文件名即可导入其他合集。订阅页同样可以添加以上链接实现一键刷新。
+> 全量 `shuyuan.json` 超过 jsDelivr 的仓库 50MB / 单文件 20MB 限制,因此通过 GitHub Release 分发;`releases/latest/download/` 直链永远指向最新版,无需改链接。
 
 ## 更新机制
 
-- 本机定时任务每周重新聚合 43 个上游公开仓库并去重,推送到本仓库
-- jsDelivr 对 `@main` 分支链接有约 12 小时缓存,推送后最多半天生效;着急可到 jsdelivr.com 对该 URL 手动 purge
+- 本机定时任务每周重新聚合 43 个上游公开仓库并去重,推送到本仓库并同步更新 Release 资产
+- jsDelivr 对 `@main` 分支链接有约 12 小时缓存;Release 资产即时生效
 
 ## 主要来源致谢
 
