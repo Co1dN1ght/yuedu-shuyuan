@@ -21,8 +21,14 @@
 
 ## 更新机制
 
-- 本机定时任务每周重新聚合 43 个上游公开仓库并去重,推送到本仓库并同步更新 Release 资产
+- 本机一键脚本(`更新书源.bat`)重新聚合 43 个上游公开仓库并去重,推送到本仓库并同步更新 Release 资产
 - jsDelivr 对 `@main` 分支链接有约 12 小时缓存;Release 资产即时生效
+
+## 直链异常兜底
+
+- jsDelivr 偶发 403(缓存过期恰逢 GitHub 仓库体积重算),属临时状态,数小时内自愈
+- 期间可用 raw 直链兜底:`https://raw.githubusercontent.com/Co1dN1ght/yuedu-shuyuan/main/<文件名>`
+- Release 大文件不受此影响
 
 ## 主要来源致谢
 
